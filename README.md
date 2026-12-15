@@ -22,7 +22,7 @@ This README is the same in both repositories.
 | [`sangam_ai`](https://github.com/YagnikSharma/sangam_ai) | **The product:** a React web app with server-side Claude, in `/api` | Vercel (app + serverless functions) |
 | [`sangam_ai_landing_repo`](https://github.com/YagnikSharma/sangam_ai_landing_repo) | **The landing page:** static HTML/CSS, no build step | Vercel (static) |
 
-Live links: the landing page and app addresses are added here after the first deploy.
+**Live:** app → https://sangam-ai-sigma.vercel.app · landing page → https://sangam-ai-home.vercel.app
 
 ## What it does
 | Feature | In one line |

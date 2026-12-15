@@ -48,7 +48,10 @@ export default function MapView({ points, extra = [], selected, onSelect, three 
         map.current = m
         m.on('load', () => {
           if (dead) return
-          if (!three) fit(m, points)
+          // 3D opens on the selected place; the 2D map opens on the whole city
+          const sp = selected && points.find(x => x.id === selected)
+          if (three && sp) m.jumpTo({ center: [sp.lng, sp.lat], zoom: 16.6, pitch: 62, bearing: -20 })
+          else if (!three) fit(m, points)
           m.addSource('pts', { type: 'geojson', data: geo(points) })
           if (points.some(p => p.v != null)) m.addLayer({ id: 'heat', type: 'heatmap', source: 'pts', paint: { 'heatmap-weight': ['/', ['get', 'v'], 100], 'heatmap-radius': ['interpolate', ['linear'], ['zoom'], 10, 35, 15, 90], 'heatmap-intensity': 1.3, 'heatmap-opacity': 0.75, 'heatmap-color': ['interpolate', ['linear'], ['heatmap-density'], 0, 'rgba(0,0,0,0)', 0.2, '#2f9e62', 0.5, '#e8a013', 0.8, '#ef6c1a', 1, '#d7301f'] } })
           if (three) { const l = m.getStyle().layers.find(x => x.type === 'fill-extrusion'); if (l) { m.setPaintProperty(l.id, 'fill-extrusion-color', '#e9c79a'); m.setPaintProperty(l.id, 'fill-extrusion-opacity', 0.95) } }
